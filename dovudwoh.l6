@@ -34,7 +34,7 @@
 
   <script>
     function sendOrder() {
-      const username = "ТВОЙ_ЛОГИН";
+      const username = "TJK.LEGENDA_YT";
       const service = document.getElementById("service").value;
       const link = document.getElementById("link").value.trim() || "укажу в чате";
       const text = `Здравствуйте! Хочу заказать:\nУслуга: ${service}\nСсылка: ${link}`;
