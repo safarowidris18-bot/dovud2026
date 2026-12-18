@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Заказ услуг</title>
+  <style>
+    body { font-family: sans-serif; max-width: 480px; margin: 20px auto; padding: 0 14px; color: #111; background: #f7f7f8; }
+    .card { background: #fff; border: 1px solid #e2e2e6; border-radius: 12px; padding: 16px; }
+    label { display: block; font-size: 14px; margin: 10px 0 4px; }
+    select, input { width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid #ccc; border-radius: 8px; font-size: 16px; }
+    button { width: 100%; margin-top: 14px; padding: 12px; background: #229ED9; color: #fff; border: 0; border-radius: 8px; font-size: 16px; }
+    small { color: #555; display: block; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Оформить заказ</h2>
+    <p>Выполняю вручную в течение 24 часов. Оплата в сомони после подтверждения.</p>
+
+    <label for="service">Выберите услугу</label>
+    <select id="service">
+      <option value="20 комментариев — 15 сомони">20 комментариев — 15 сомони</option>
+      <option value="30 лайков — 10 сомони">30 лайков — 10 сомони</option>
+      <option value="Оформление профиля — 25 сомони">Оформление профиля — 25 сомони</option>
+    </select>
+
+    <label for="link">Ссылка на пост или профиль</label>
+    <input id="link" type="url" placeholder="https://...">
+
+    <button onclick="sendOrder()">Написать в Telegram</button>
+    <small>Откроется чат с готовым текстом заказа.</small>
+  </div>
+
+  <script>
+    function sendOrder() {
+      const username = "ТВОЙ_ЛОГИН";
+      const service = document.getElementById("service").value;
+      const link = document.getElementById("link").value.trim() || "укажу в чате";
+      const text = `Здравствуйте! Хочу заказать:\nУслуга: ${service}\nСсылка: ${link}`;
+      window.location.href = `https://t.me{username}?text=${encodeURIComponent(text)}`;
+    }
+  </script>
+</body>
+</html>
